@@ -5,7 +5,7 @@ from starlette.concurrency import run_in_threadpool
 from models import GenerationRequest
 from logic.flux_logic import generate_image_sync
 
-router = APIRouter()
+router = APIRouter(prefix='/flux', tags=['flux'])
 
 def get_pipe(request: Request):
     if not hasattr(request.app.state, 'pipe'):
